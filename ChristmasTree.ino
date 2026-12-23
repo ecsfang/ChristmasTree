@@ -619,6 +619,11 @@ static void logStatus() {
 static void startSta() {
   lastStaTryMs = millis();
   Serial.printf("WiFi: connecting to \"%s\"...\n", WIFI_SSID);
+#ifdef STATIC_IP
+  // Must be called before WiFi.begin(), otherwise DHCP is used
+  WiFi.config(IPAddress(STATIC_IP), IPAddress(STATIC_GW),
+              IPAddress(STATIC_MASK), IPAddress(STATIC_DNS));
+#endif
   WiFi.begin(WIFI_SSID, WIFI_PASSW);
 }
 
