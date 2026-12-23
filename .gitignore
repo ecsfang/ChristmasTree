@@ -1,0 +1,21 @@
+# Arduino IDE
+build/
+out/
+*.hex
+*.elf
+*.eep
+*.bin
+*.map
+
+# Arduino CLI
+.cache/
+arduino-cli.yaml
+
+# Editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
